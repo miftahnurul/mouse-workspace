@@ -1,0 +1,9 @@
+dist/
+build/
+*.spec
+__pycache__/
+*.pyc
+.env
+.env.*
+.venv/
+muse-mw.png

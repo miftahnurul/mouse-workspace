@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mouse Workspace</title>
+  <link rel="icon" type="image/png" href="mouse-mw.png">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+<section id="mouse">
+  <aside>
+    <div class="brand"><span class="mark"></span>Mouse Workspace</div>
+    <nav aria-label="Menu utama">
+      <button data-page="list"><i data-icon="grid"></i>Workspace</button>
+      <button data-page="profiles"><i data-icon="users"></i>Profil AI</button>
+      <button data-page="history"><i data-icon="clock"></i>Riwayat</button>
+    </nav>
+    <div class="pinned">
+      <h3>Favorit</h3>
+      <div data-pins></div>
+    </div>
+    <div class="bottom">
+      <label class="theme"><i data-icon="sun"></i>Tema
+        <select id="aw-theme" aria-label="Tema">
+          <option value="light">Terang</option>
+          <option value="graphite">Grafit</option>
+          <option value="midnight">Biru Malam</option>
+        </select>
+      </label>
+      <p role="status" data-theme-notice hidden></p>
+      <div class="local"><i data-icon="monitor"></i>Perangkat ini</div>
+      <button type="button" class="back" data-exit hidden>Tutup aplikasi</button>
+    </div>
+  </aside>
+  <main>
+    <header class="top">
+      <h1>Workspace</h1>
+      <span class="demo">Mode simulasi</span>
+      <button class="aw-primary" data-new><i data-icon="plus"></i>Workspace baru</button>
+    </header>
+    <p class="aw-error" role="status" data-storage-error hidden></p>
+    <section id="list">
+      <div class="tabs">
+        <button data-filter="all" aria-pressed="true">Semua workspace</button>
+        <button data-filter="starred" aria-pressed="false">Favorit</button>
+      </div>
+      <div class="tools">
+        <label class="search"><i data-icon="search"></i><input type="search" aria-label="Cari workspace" placeholder="Cari workspace…"></label>
+        <select id="profile-filter" aria-label="Filter profil"></select>
+        <button data-sort>Terakhir diubah <i data-icon="down"></i></button>
+      </div>
+      <table>
+        <thead><tr><th>Nama workspace</th><th>Profil AI</th><th>Status</th><th>Terakhir diubah</th><th aria-label="Tindakan"></th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <p class="summary" aria-live="polite"></p>
+    </section>
+    <section id="profiles" hidden>
+      <div class="tools"><h2>Profil tersimpan <span data-profile-total></span></h2></div>
+      <p class="aw-secondary" data-connection role="status"></p>
+      <ul data-profiles></ul>
+    </section>
+    <section id="history" hidden><div data-log></div></section>
+    <section id="editor" hidden>
+      <button class="back" data-page="list"><i data-icon="back"></i>Semua workspace</button>
+      <form class="aw-compose">
+        <p class="aw-secondary" data-muse-note hidden>Prompt dikirim ke chat aktif di setiap jendela Muse yang dipilih.</p>
+        <div class="aw-row aw-between"><label for="aw-prompt">Prompt</label><span class="aw-secondary" data-count></span></div>
+        <textarea id="aw-prompt" rows="4" required placeholder="Tulis pertanyaan untuk profil yang dipilih…">Tinjau draf pengumuman peluncuran Mouse Workspace. Beri saran agar manfaat utamanya lebih mudah dipahami.</textarea>
+        <div class="aw-row aw-between">
+          <fieldset><legend>Kirim ke</legend><div class="aw-row" data-targets></div></fieldset>
+          <button class="aw-primary" type="submit" data-send>Kirim prompt <i data-icon="send"></i></button>
+        </div>
+      </form>
+      <div class="aw-row aw-between compare">
+        <h2>Bandingkan respons</h2>
+        <button type="button" data-action="export" disabled><i data-icon="download"></i>Ekspor Markdown</button>
+      </div>
+      <p class="aw-secondary aw-sent" data-sent hidden></p>
+      <div class="aw-results" data-results></div>
+      <p class="aw-secondary" role="status" data-status></p>
+    </section>
+    <button type="button" data-action="add" hidden><i data-icon="plus"></i>Tambah profil</button>
+  </main>
+  <dialog id="workspace-dialog">
+    <form id="workspace-form">
+      <header class="aw-dialog-header"><h2>Workspace baru</h2></header>
+      <div class="aw-dialog-body">
+        <label for="workspace-name">Nama workspace</label>
+        <input id="workspace-name" required maxlength="70" placeholder="Misalnya, Riset pelanggan">
+      </div>
+      <footer class="aw-row aw-actions"><button type="button" data-cancel>Batal</button><button class="aw-primary">Buat workspace</button></footer>
+    </form>
+  </dialog>
+  <dialog class="aw-dialog" data-profile-dialog aria-labelledby="aw-profile-title">
+    <form class="aw-profile-form">
+      <header class="aw-dialog-header">
+        <h2 id="aw-profile-title">Tambah profil AI</h2>
+        <p class="aw-secondary" data-guide></p>
+      </header>
+      <div class="aw-dialog-body">
+        <label for="aw-provider">Penyedia</label>
+        <select id="aw-provider" name="provider"><option>Muse AI</option><option>OpenAI</option><option>Gemini</option><option>Demo B</option><option>Demo C</option><option>Demo A</option></select>
+        <label for="aw-name">Nama profil</label>
+        <input id="aw-name" name="profileName" maxlength="36" placeholder="Misalnya, Peninjau kedua" required>
+        <label for="api-key">Kunci API</label>
+        <input id="api-key" type="password" autocomplete="off" spellcheck="false">
+        <p class="aw-error" role="alert" data-profile-error hidden></p>
+      </div>
+      <footer class="aw-row aw-actions"><button class="aw-button" type="button" data-action="cancel-profile">Batal</button><button class="aw-button aw-primary" type="submit">Hubungkan profil</button></footer>
+    </form>
+  </dialog>
+  <dialog class="aw-dialog" data-export-dialog aria-labelledby="aw-export-title">
+    <div class="aw-export-form">
+      <header class="aw-dialog-header"><h2 id="aw-export-title">Ekspor Markdown</h2></header>
+      <div class="aw-dialog-body">
+        <fieldset><legend>Sertakan respons dari</legend><div class="aw-row" data-export-options></div></fieldset>
+        <label for="aw-preview">Pratinjau Markdown</label>
+        <textarea id="aw-preview" rows="8" readonly spellcheck="false"></textarea>
+        <p class="aw-secondary" role="status" data-copy-status></p>
+      </div>
+      <footer class="aw-row aw-actions"><button class="aw-button" type="button" data-action="cancel-export">Tutup</button><button class="aw-button" type="button" data-action="copy">Salin Markdown</button><a class="aw-button aw-primary" data-download download="tinjau-draf.md">Unduh .md</a></footer>
+    </div>
+  </dialog>
+</section>
+</body>
+</html>
+
